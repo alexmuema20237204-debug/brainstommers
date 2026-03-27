@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add House</h2>
+<form action="" method="post" enctype="multipart/form-data">
+    <label>House Name</label><br>
+    <input type="text" name="name" required><br>
+
+    <label>Facilities</label><br>
+    <textarea name="facilities" required></textarea><br>
+
+    <label>GPS Latitude</label><br>
+    <input type="text" name="lat" required><br>
+
+    <label>GPS Longitude</label><br>
+    <input type="text" name="lng" required><br>
+
+    <label>House Image</label><br>
+    <input type="file" name="image" accept="image/*" required><br><br>
+
+    <button type="submit">Add House</button>
+</form>
+
+{% endblock %}

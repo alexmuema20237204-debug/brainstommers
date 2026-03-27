@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="house-detail" style="max-width:700px; margin:auto;">
+
+```
+<h2>{{ house[2] }}</h2>
+
+<img src="/static/uploads/{{ house[6] }}" 
+style="width:100%; max-width:600px; height:300px; object-fit:cover; border-radius:5px; margin-bottom:10px;">
+
+<p><strong>Facilities:</strong> {{ house[3] }}</p>
+<p><strong>Location (GPS):</strong> {{ house[4] }}, {{ house[5] }}</p>
+
+<hr>
+
+<!-- BOOKING SECTION -->
+
+{% if house[7] == 'Booked' %}
+
+    <p style="color:red; font-weight:bold;">Already Booked</p>
+
+    <form action="/unbook/{{ house[0] }}" method="post">
+        <button class="btn btn-warning" 
+        style="padding:8px 15px; border-radius:5px;">
+            Unbook
+        </button>
+    </form>
+
+{% else %}
+
+    <h3>Book This House</h3>
+
+    <form action="/book/{{ house[0] }}" method="post">
+
+        <label>Your Name:</label><br>
+        <input type="text" name="name" required 
+        style="width:100%; padding:6px; margin-bottom:10px;"><br>
+
+        <label>Phone Number:</label><br>
+        <input type="text" name="phone" required 
+        style="width:100%; padding:6px; margin-bottom:10px;"><br>
+
+        <button type="submit" class="btn btn-primary"
+        style="padding:8px 15px; border-radius:5px;">
+            Book This House
+        </button>
+
+    </form>
+
+{% endif %}
+
+<hr>
+
+<!-- GOOGLE MAP -->
+
+<h3>House Location on Map</h3>
+
+<div id="house-map" 
+style="height:400px; margin-top:20px; border-radius:5px;"></div>
+```
+
+</div>
+
+<script>
+
+function initHouseMap() {
+
+    var lat = parseFloat("{{ house[4] }}");
+    var lng = parseFloat("{{ house[5] }}");
+
+    var map = new google.maps.Map(document.getElementById("house-map"), {
+        zoom: 16,
+        center: {lat: lat, lng: lng}
+    });
+
+    var marker = new google.maps.Marker({
+        position: {lat: lat, lng: lng},
+        map: map,
+        title: "{{ house[2] }}"
+    });
+
+    var infowindow = new google.maps.InfoWindow({
+        content: `
+            <div style="width:200px;">
+                <h3>{{ house[2] }}</h3>
+                <img src="/static/uploads/{{ house[6] }}"
+                style="width:180px;height:100px;object-fit:cover;border-radius:5px;">
+                <p><b>Facilities:</b> {{ house[3] }}</p>
+            </div>
+        `
+    });
+
+    marker.addListener('click', function(){
+        infowindow.open(map, marker);
+    });
+
+}
+
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCt7YCalC6rSAXi1_EdhQMHWHi12VUKNwQ&callback=initHouseMap" async defer></script>
+
+{% endblock %}

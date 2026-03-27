@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Pending Landlords</h2>
+<table>
+<tr><th>Name</th><th>Email</th><th>Approve</th></tr>
+{% for landlord in pending %}
+<tr>
+<td>{{landlord[1]}}</td>
+<td>{{landlord[2]}}</td>
+<td><a href="/approve/{{landlord[0]}}"><button>Approve</button></a></td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>All Houses</h2>
+<div class="grid">
+{% for house in houses %}
+    <div class="card">
+        <img src="/static/uploads/{{house[6]}}">
+        <h3>{{house[2]}}</h3>
+        <p>{{house[3]}}</p>
+        <a href="/house/{{house[0]}}">Details</a>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

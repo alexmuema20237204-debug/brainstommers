@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>House Map Locations</h2>
+<div id="map" style="height:600px; border-radius:5px;"></div>
+
+<script>
+function initMap() {
+    var map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 14,
+        center: {lat: 0.0470, lng: 37.6490}  // center of Meru area
+    });
+
+    {% for h in houses %}
+    var marker = new google.maps.Marker({
+        position: {lat: {{h[1]}}, lng: {{h[2]}}},
+        map: map,
+        title: "{{h[0]}}"
+    });
+
+    var contentString = `
+        <div style="width:220px;">
+            <h3>{{h[0]}}</h3>
+            <img src="/static/uploads/{{h[3]}}" style="width:200px;height:120px;object-fit:cover;border-radius:5px;" />
+            <p>{{h[5]|default("No details")}}</p>
+            <form action="/book/{{h[4]}}" method="post" style="margin-top:5px;">
+                <input type="text" name="name" placeholder="Your Name" required style="width:100%; padding:3px; margin-bottom:3px;">
+                <input type="text" name="phone" placeholder="Phone Number" required style="width:100%; padding:3px; margin-bottom:3px;">
+                <button type="submit" style="padding:4px 8px; border-radius:4px; background-color:#0275d8; color:white; border:none;">Book</button>
+            </form>
+            <a href="/house/{{h[4]}}" target="_blank" style="display:block; margin-top:5px; color:#5bc0de;">View Details</a>
+        </div>
+    `;
+
+    var infowindow = new google.maps.InfoWindow({ content: contentString });
+    marker.addListener('click', function() { infowindow.open(map, marker); });
+
+    {% endfor %}
+}
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCt7YCalC6rSAXi1_EdhQMHWHi12VUKNwQ&callback=initMap" async></script>
+
+{% endblock %}
